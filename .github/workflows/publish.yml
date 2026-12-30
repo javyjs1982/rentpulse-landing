@@ -1,0 +1,34 @@
+# Publishes this repo's files to GitHub Pages.
+# The runner can be chosen when starting it by hand, for when one machine type has a long queue.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Machine type
+        default: ubuntu-24.04-arm
+        type: choice
+        options: [ubuntu-24.04-arm, ubuntu-22.04, windows-latest, ubuntu-latest]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5
