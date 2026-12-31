@@ -78,24 +78,6 @@ img { max-width: 100%; height: auto; }
   background: var(--card);
 }
 
-/* New Year teaser */
-.pill {
-  display: table;              /* own line, only as wide as its text */
-  margin: 0 auto 24px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.pill:hover, .pill:focus-visible { text-decoration: underline; }
-.new-year .eyebrow { margin: 0 0 4px; color: var(--accent-ink); font-weight: 700; }
-.new-year h2 { margin-bottom: 8px; }
-.new-year .intro { margin: 0 0 20px; color: var(--ink-muted); }
-.new-year .intro-after { margin: 16px 0 0; font-size: 0.95rem; color: var(--ink-muted); }
-
 /* Sections */
 section { padding: 40px 0; }
 section h2 { font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -0.01em; }
