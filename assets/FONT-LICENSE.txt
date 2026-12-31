@@ -1,7 +1,7 @@
-The two fonts in this folder are subset copies of open fonts, used under the SIL Open Font License 1.1.
+The fonts in this folder are subset copies of open fonts, used under the SIL Open Font License 1.1.
 
 inter.woff2: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
-nastaliq.woff2: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq)
+nastaliq.woff2 and nastaliq-page.woff2: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

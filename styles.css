@@ -4,6 +4,7 @@
 
 @font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Nastaliq Urdu"; src: url("assets/nastaliq.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Nastaliq Page"; src: url("assets/nastaliq-page.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }   /* the Urdu page */
 
 :root {
   --accent: #009569;          /* BrandPrimary. Fills behind large bold text only (3.8:1 with white). */
@@ -59,6 +60,9 @@ h1, h2, h3 { text-wrap: balance; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
 .back { font-size: 0.95rem; text-decoration: none; }
+.header-links { display: flex; align-items: center; gap: 22px; }
+.lang-ur { position: relative; top: -3px; font-family: "Nastaliq Urdu", serif; font-size: 1.05rem; line-height: 2.2; }
+@media (max-width: 520px) { .play-link { display: none; } }            /* the hero button is right below */
 
 /* Hero: a brand-green band with the phone rising out of its lower edge. */
 .hero-band { background: linear-gradient(160deg, #00704f 0%, #006347 50%, #004b38 100%); color: #fff; overflow: hidden; }
@@ -151,15 +155,15 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* Free and unlocked */
 .plans-section { text-align: center; }
-.plans { display: grid; gap: 16px; text-align: left; max-width: 860px; margin: 0 auto 32px; }
+.plans { display: grid; gap: 16px; text-align: start; max-width: 860px; margin: 0 auto 32px; }
 @media (min-width: 720px) { .plans { grid-template-columns: 1fr 1fr; } }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; }
 .plan-paid { border: 2px solid var(--accent); padding: 27px; }
 .plan h3 { margin: 0; font-size: 1.4rem; letter-spacing: -0.015em; }
 .plan-sub { margin: 2px 0 18px; color: var(--ink-muted); }
 .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.plan li { position: relative; padding-left: 28px; }
-.plan li::before { content: ""; position: absolute; left: 4px; top: 0.36em; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.plan li { position: relative; padding-inline-start: 28px; }
+.plan li::before { content: ""; position: absolute; inset-inline-start: 4px; top: 0.36em; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
 .plan-foot { margin: auto 0 0; padding-top: 20px; font-size: 0.92rem; color: var(--ink-muted); }
 
 .contact { text-align: center; }
@@ -170,7 +174,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: 0.92rem; color: var(--ink-muted); }
 .site-footer .wrap, .site-footer .wide { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
-.site-footer nav a { margin-right: 16px; }
+.site-footer nav a { margin-inline-end: 16px; }
 
 /* Legal pages */
 .legal { padding: 8px 0 24px; }
@@ -180,3 +184,21 @@ h1, h2, h3 { text-wrap: balance; }
 .legal th, .legal td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .legal th { background: var(--accent-soft); }
 .legal a { word-break: break-word; }
+
+/* The Urdu page. Nastaliq slopes and stacks, so it needs far more line height than Inter and no letter spacing.
+   Its file holds no Latin letters or digits: those come from Inter, next in the list. */
+html[lang="ur"] body { font-family: "Nastaliq Page", Inter, "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif; line-height: 2.15; }
+html[lang="ur"] :is(h1, h2, h3) { letter-spacing: 0; }
+html[lang="ur"] p { text-wrap: pretty; }                                /* no single word left on the last line */
+html[lang="ur"] .hero h1 { font-size: clamp(2.1rem, 7.6vw, 3.3rem); line-height: 2.2; margin-bottom: 4px; font-weight: 700; }
+html[lang="ur"] .hero .lead { font-size: clamp(1.06rem, 2.5vw, 1.2rem); line-height: 2.25; margin-bottom: 22px; }
+html[lang="ur"] .row h2 { font-size: clamp(1.6rem, 5vw, 2.15rem); line-height: 2.35; margin-bottom: 4px; }
+html[lang="ur"] .row p { font-size: 1.06rem; }
+html[lang="ur"] .row .aside { font-size: 0.92rem; }
+html[lang="ur"] :is(.more, .video, .plans-section, .contact) h2 { font-size: clamp(1.4rem, 4.2vw, 1.8rem); line-height: 2; margin-bottom: 14px; }
+html[lang="ur"] .contact h2 { margin-bottom: 0; }
+html[lang="ur"] .cta-note { text-wrap: balance; }
+html[lang="ur"] .cta { line-height: 1.9; padding: 9px 28px 13px; }
+html[lang="ur"] .brand, html[lang="ur"] [lang="en"] { font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+html[lang="ur"] .plan ul { gap: 4px; }
+html[lang="ur"] .plan li::before { top: 0.75em; }
