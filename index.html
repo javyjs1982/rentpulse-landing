@@ -4,28 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RentPulse — rent, leases and deposits, tracked for you</title>
-<meta name="description" content="RentPulse keeps track of your tenants, rent, leases and deposits, and reminds you when something needs your attention.">
+<meta name="description" content="A rent tracker for small landlords, in English and Urdu. Part payments, leases, deposits, reminders and tenant statements. Free for one property.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RentPulse — know who paid, and who still owes">
+<meta property="og:description" content="A rent tracker for small landlords, in English and Urdu. Free for one property.">
+<meta property="og:url" content="https://javyjs1982.github.io/rentpulse-landing/">
+<meta property="og:image" content="https://javyjs1982.github.io/rentpulse-landing/assets/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
 <link rel="icon" href="assets/app-icon.png">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
+
+<div class="hero-band">
 <header class="site-header">
-  <div class="wrap">
+  <div class="wide">
     <a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="36" height="36">RentPulse</a>
     <a class="back" href="https://play.google.com/store/apps/details?id=dev.jawwad.rentpulse">Get it on Google Play</a>
   </div>
 </header>
-<main class="wrap">
-<section class="hero" aria-labelledby="title">
-  <img class="icon" src="assets/app-icon.png" alt="RentPulse app icon" width="88" height="88">
-  <h1 id="title">RentPulse</h1>
-  <p class="tagline">Rent, leases and deposits, tracked for you</p>
-  <a class="cta" href="https://play.google.com/store/apps/details?id=dev.jawwad.rentpulse">Get it on Google Play</a>
-  <span class="cta-note">Free for one property with up to three units and three tenants. Upgrade once for unlimited.</span>
-  <div class="shots">
-    <img src="assets/screen-dashboard.png" alt="RentPulse home screen showing a tenant whose rent is overdue and this month's rent at a glance" width="540" height="1077">
-    <img src="assets/screen-tenant.png" alt="A tenant's page showing rent up to date, the lease term and rent details" width="540" height="1077">
-    <img src="assets/screen-deposit.png" alt="A former tenant's page showing the deposit settlement, the balance still owed and a timeline" width="540" height="1077">
+<section class="hero wide" aria-labelledby="title">
+  <div class="hero-text">
+    <h1 id="title">Know who paid, and who still owes.</h1>
+    <p class="lead">RentPulse keeps rent, part payments, leases and deposits straight for small landlords, and reminds you when something needs your attention.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=dev.jawwad.rentpulse">Get it on Google Play</a>
+    <p class="cta-note">Free for one property with up to three units and three tenants. No ads, no subscription.</p>
+  </div>
+  <div class="phone hero-phone">
+    <img src="assets/dashboard.webp" alt="The RentPulse home screen: two tenants are overdue, one owes rent today, and this month's collected, due and owed totals" width="720" height="1463">
+  </div>
+</section>
+</div>
+
+<main class="wide">
+
+<section class="row" aria-labelledby="part-title">
+  <div class="row-text">
+    <h2 id="part-title">Half now, half later? It still adds up.</h2>
+    <p>Record whatever arrives, whenever it arrives. RentPulse settles the oldest month first and shows you exactly what a payment covers before you save it.</p>
+  </div>
+  <div class="stage"><div class="phone">
+    <img src="assets/part-payment.webp" alt="Recording Rs 70,000 from a tenant: September is settled, and October has Rs 25,000 of Rs 45,000 paid" width="720" height="1463" loading="lazy">
+  </div></div>
+</section>
+
+<section class="row flip" aria-labelledby="statement-title">
+  <div class="row-text">
+    <h2 id="statement-title">Settle “I already paid” with a statement.</h2>
+    <p>Send a tenant a clear PDF of every month, every payment and what is still owed. Share it on WhatsApp or by email, in English or Urdu.</p>
+    <p class="aside">Part of the one-time unlock. You can see a sample first.</p>
+  </div>
+  <div class="stage sheet"><div class="paper">
+    <img src="assets/statement.webp" alt="A sample tenant statement listing rent by month, payments, the deposit and Rs 70,000 still owed" width="1040" height="1425" loading="lazy">
+  </div></div>
+</section>
+
+<section class="row" aria-labelledby="timeline-title">
+  <div class="row-text">
+    <h2 id="timeline-title">The whole tenancy, on one timeline.</h2>
+    <p>Moving in, every payment, each renewal and every rent change, by date. When a question comes up about last year, you can look it up.</p>
+  </div>
+  <div class="stage"><div class="phone">
+    <img src="assets/timeline.webp" alt="A tenant's full timeline: a part payment, a lease renewal with rent up 10%, and twelve payments made in full and on time" width="720" height="1463" loading="lazy">
+  </div></div>
+</section>
+
+<section class="row flip" aria-labelledby="urdu-title">
+  <div class="row-text">
+    <h2 id="urdu-title"><span class="nastaliq" lang="ur" dir="rtl">اب اردو میں</span>Now in Urdu, too.</h2>
+    <p>The app, its reminders and your statements, all laid out right to left. Switch between English and Urdu whenever you like in Settings.</p>
+  </div>
+  <div class="stage"><div class="phone">
+    <img src="assets/urdu.webp" alt="The RentPulse home screen in Urdu, laid out right to left" width="720" height="1463" loading="lazy">
+  </div></div>
+</section>
+
+<section class="row" aria-labelledby="record-title">
+  <div class="row-text">
+    <h2 id="record-title">Your records, ready for your accountant.</h2>
+    <p>Export a PDF rent record, plus spreadsheets of rent, payments, deposits and leases. They are yours to keep, whether or not you ever pay for the app.</p>
+  </div>
+  <div class="stage sheet"><div class="paper">
+    <img src="assets/record.webp" alt="A sample rent record summarising rent charged, collected and owed for three properties" width="1040" height="1425" loading="lazy">
+  </div></div>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <h2 id="more-title">And the everyday things</h2>
+  <div class="more-grid">
+    <div><h3>Reminders</h3><p>Before rent is due, when a payment is late, and before a lease ends.</p></div>
+    <div><h3>Deposits</h3><p>At move-out, put the deposit towards unpaid rent or damage. Any balance stays tracked.</p></div>
+    <div><h3>Rent income</h3><p>What was due, what came in and what is owed, by property and tenant, for any dates you choose.</p></div>
   </div>
 </section>
 
@@ -39,29 +110,45 @@
   <p class="video-note">A short tour of the app. Plays from YouTube.</p>
 </section>
 
-<section aria-labelledby="features-title">
-  <h2 id="features-title">Built for small landlords</h2>
-  <div class="features">
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Rent at a glance</h3><p>See rent due, collected and still owed for this month, last month, this year or any dates you choose, broken down by property and tenant.</p></div>
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Reminders that remember for you</h3><p>Get a nudge before rent is due, when a payment is overdue, and before a lease ends.</p></div>
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Every tenancy in one place</h3><p>Tenant details, the lease, every payment, the deposit and a full timeline live together, so nothing gets lost.</p></div>
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Part payments and deposits handled</h3><p>Part and lump-sum payments settle the oldest month first. At move-out the deposit goes towards what is owed, and any balance stays tracked.</p></div>
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Statements for your tenants</h3><p>Send a tenant a clear PDF of what they have paid and what is still owed, in English or Urdu, over WhatsApp or email. Part of the one-time unlock.</p></div>
-    <div class="feature"><h3><span class="dot" aria-hidden="true"></span>Your records, yours to keep</h3><p>Export a PDF rent record and spreadsheets of rent, payments, deposits and leases, for you or your accountant. Free for everyone.</p></div>
+<section class="plans-section" aria-labelledby="plans-title">
+  <h2 id="plans-title">Free to start. Pay once if you grow.</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <p class="plan-sub">No time limit</p>
+      <ul>
+        <li>1 property, up to 3 units and 3 tenants</li>
+        <li>Rent, part payments, leases and deposits</li>
+        <li>Reminders and the full timeline</li>
+        <li>Export of all your records</li>
+        <li>English and Urdu</li>
+      </ul>
+    </div>
+    <div class="plan plan-paid">
+      <h3>Unlocked</h3>
+      <p class="plan-sub">One payment, never a subscription</p>
+      <ul>
+        <li>Everything in Free</li>
+        <li>Unlimited properties, units and tenants</li>
+        <li>Statements to send to your tenants</li>
+      </ul>
+      <p class="plan-foot">The app shows the price in your currency before you pay.</p>
+    </div>
   </div>
-  <p class="languages">In English and <span lang="ur" dir="rtl">اردو</span>.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=dev.jawwad.rentpulse">Get it on Google Play</a>
 </section>
 
 <section class="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Questions?</h2>
-  <p>Feedback, ideas or a problem with the app, I read every email.</p>
+  <p>Feedback, ideas or a problem with the app: I read every email.</p>
   <a class="email" href="mailto:muhammad.jawwad.dev@gmail.com">muhammad.jawwad.dev@gmail.com</a>
 </section>
 </main>
+
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wide">
     <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
-    <span>&copy; 2026 Muhammad Jawwad</span>
+    <span>&copy; 2026–2027 Muhammad Jawwad</span>
   </div>
 </footer>
 <script>

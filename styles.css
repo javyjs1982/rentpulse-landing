@@ -1,4 +1,9 @@
-/* RentPulse landing — one stylesheet for every page. No fonts or frameworks; one small inline script loads the video on click. */
+/* RentPulse landing — one stylesheet for every page. No frameworks and nothing loaded from other sites;
+   one small inline script loads the video on click. Inter and Noto Nastaliq Urdu (both SIL OFL 1.1) are
+   subset copies in assets/, with their licence in assets/FONT-LICENSE.txt. */
+
+@font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nastaliq Urdu"; src: url("assets/nastaliq.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
   --accent: #009569;          /* BrandPrimary. Fills behind large bold text only (3.8:1 with white). */
@@ -10,6 +15,7 @@
   --page: #f6f8f7;
   --card: #ffffff;
   --radius: 18px;
+  --stage: #dcefe8;           /* the panel behind each screen */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +27,7 @@
     --line: #2a3b3e;
     --page: #0f1a1c;
     --card: #17282b;
+    --stage: #143029;
   }
 }
 
@@ -30,57 +37,86 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   color: var(--ink);
   background: var(--page);
 }
 
 a { color: var(--accent-ink); }
+a:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
 
 img { max-width: 100%; height: auto; }
 
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { text-wrap: balance; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }          /* legal pages */
+.wide { max-width: 1080px; margin: 0 auto; padding: 0 20px; }         /* home page */
 
 /* Header */
 .site-header { padding: 20px 0; }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-header .wrap, .site-header .wide { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
 .back { font-size: 0.95rem; text-decoration: none; }
 
-/* Hero */
-.hero { text-align: center; padding: 32px 0 16px; }
-.hero .icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
-.hero h1 { font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1.1; margin: 20px 0 8px; letter-spacing: -0.02em; }
-.hero .tagline { font-size: clamp(1.1rem, 3.6vw, 1.3rem); color: var(--ink-muted); margin: 0 auto 28px; max-width: 30ch; }
+/* Hero: a brand-green band with the phone rising out of its lower edge. */
+.hero-band { background: linear-gradient(160deg, #00704f 0%, #006347 50%, #004b38 100%); color: #fff; overflow: hidden; }
+.hero-band .brand, .hero-band .back { color: #fff; }
+.hero-band .back { font-weight: 600; }
+.hero-band a:focus-visible { outline-color: #fff; }
+.hero { display: grid; gap: 40px; padding-top: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 8.4vw, 4rem); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.035em; font-weight: 750; }
+.hero .lead { font-size: clamp(1.08rem, 2.6vw, 1.25rem); margin: 0 0 28px; max-width: 34em; color: #e3f4ee; }
+.hero-phone { height: 440px; margin: 0 auto; }
 
 .cta {
   display: inline-block;
-  background: var(--accent);
+  background: var(--accent-solid, #00704f);
   color: #fff;
   font-weight: 700;
-  font-size: 1.15rem;          /* large bold: 3.8:1 meets WCAG's large-text threshold */
+  font-size: 1.08rem;
   text-decoration: none;
-  padding: 14px 28px;
+  padding: 15px 28px;
   border-radius: 999px;
 }
-.cta:hover, .cta:focus-visible { filter: brightness(0.92); }
-.cta-note { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--ink-muted); }
+.hero .cta { background: #fff; color: #005a41; }
+.cta:hover { filter: brightness(0.93); }
+.cta:focus-visible { border-radius: 999px; }
+.cta-note { margin: 14px 0 0; font-size: 0.95rem; color: #d3ece3; max-width: 30em; }
 
-.shots { display: flex; gap: 14px; justify-content: center; margin: 40px 0 8px; }
-.shots img {
-  width: calc((100% - 28px) / 3);
-  max-width: 210px;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
-  background: var(--card);
+/* A phone or a page of paper, cut off by the panel it stands in. */
+.phone { width: min(290px, 78vw); background: #0f1a1c; border-radius: 38px 38px 0 0; padding: 9px 9px 0; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 40, 28, 0.32); }
+.phone img { display: block; width: 100%; border-radius: 30px 30px 0 0; }
+.stage.sheet { height: auto; }                                         /* the whole page shows, down to what is owed */
+.paper { width: min(380px, 84%); background: #fff; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 40, 28, 0.22); }
+.paper img { display: block; width: 100%; }
+
+/* Feature rows */
+.row { display: grid; gap: 28px; padding: 44px 0; }
+.row h2 { font-size: clamp(1.75rem, 5.4vw, 2.5rem); line-height: 1.12; letter-spacing: -0.028em; margin: 0 0 14px; font-weight: 700; }
+.row p { margin: 0; font-size: 1.1rem; color: var(--ink-muted); max-width: 32em; }
+.row .aside { margin-top: 12px; font-size: 0.95rem; }
+.stage { background: var(--stage); border-radius: 28px; height: 500px; padding-top: 44px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
+.nastaliq { display: block; width: fit-content; font-family: "Nastaliq Urdu", serif; font-size: 1.3em; line-height: 2.3; letter-spacing: 0; color: var(--accent-ink); }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.15fr 1fr; align-items: end; gap: 56px; padding-top: 40px; }
+  .hero-text { align-self: center; padding-bottom: 72px; }
+  .hero-phone { width: 330px; height: 560px; }
+  .row { grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; padding: 52px 0; }
+  .row.flip .row-text { order: 2; }
+  .stage { height: 560px; padding-top: 52px; }
+  main .row:first-child { padding-top: 96px; }
 }
 
-/* Sections */
-section { padding: 40px 0; }
-section h2 { font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -0.01em; }
+/* Smaller features */
+.more, .video, .plans-section, .contact { padding: 56px 0; }
+.more h2, .video h2, .plans-section h2, .contact h2 { font-size: clamp(1.5rem, 4.4vw, 2rem); line-height: 1.2; letter-spacing: -0.022em; margin: 0 0 24px; }
+.more-grid { display: grid; gap: 24px; border-top: 1px solid var(--line); padding-top: 28px; }
+.more-grid h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.more-grid p { margin: 0; color: var(--ink-muted); }
+@media (min-width: 720px) { .more-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
 
 /* Video: a local poster until clicked, then the YouTube player in the same 16:9 box. */
 .video { text-align: center; }
@@ -111,22 +147,29 @@ section h2 { font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -0.01em; }
 .video-frame:hover .play, .video-frame:focus-visible .play { transform: scale(1.08); background: var(--accent); }
 .video-frame:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
 .video-note { margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-muted); }
-.languages { margin: 16px 0 0; font-size: 0.95rem; color: var(--ink-muted); text-align: center; }
+.home .video { max-width: 860px; margin: 0 auto; }
 
-.features { display: grid; gap: 14px; grid-template-columns: 1fr; }
-@media (min-width: 600px) { .features { grid-template-columns: 1fr 1fr; } }
-.feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-.feature h3 { margin: 0 0 6px; font-size: 1.08rem; }
-.feature p { margin: 0; color: var(--ink-muted); }
-.feature .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
+/* Free and unlocked */
+.plans-section { text-align: center; }
+.plans { display: grid; gap: 16px; text-align: left; max-width: 860px; margin: 0 auto 32px; }
+@media (min-width: 720px) { .plans { grid-template-columns: 1fr 1fr; } }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; }
+.plan-paid { border: 2px solid var(--accent); padding: 27px; }
+.plan h3 { margin: 0; font-size: 1.4rem; letter-spacing: -0.015em; }
+.plan-sub { margin: 2px 0 18px; color: var(--ink-muted); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan li { position: relative; padding-left: 28px; }
+.plan li::before { content: ""; position: absolute; left: 4px; top: 0.36em; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.plan-foot { margin: auto 0 0; padding-top: 20px; font-size: 0.92rem; color: var(--ink-muted); }
 
 .contact { text-align: center; }
+.contact h2 { margin-bottom: 10px; }
 .contact p { color: var(--ink-muted); margin: 0 0 12px; }
-.contact .email { font-size: 1.15rem; font-weight: 600; }
+.contact .email { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: 0.92rem; color: var(--ink-muted); }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+.site-footer .wrap, .site-footer .wide { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
 .site-footer nav a { margin-right: 16px; }
 
 /* Legal pages */
